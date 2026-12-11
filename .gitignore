@@ -1,0 +1,9 @@
+node_modules/
+dist/
+build/
+.venv/
+graphify-out/
+datos/
+__pycache__/
+*.pyc
+*.pyo

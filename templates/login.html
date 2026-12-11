@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bitácora TI — {{ 'Configuración inicial' if setup else 'Ingreso' }}</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%2306B6D4%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-family=%27Arial%27 font-weight=%27700%27 font-size=%2714%27 text-anchor=%27middle%27 fill=%27%230B1F3A%27%3ETI%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body>
+<div class="login">
+  <form class="box" method="post" autocomplete="off">
+    <div class="brand" style="padding:0;border:0"><div class="logo">TI</div>
+      <div><b style="color:var(--navy)">Bitácora TI</b><small style="color:var(--muted)">Inventario y bitácora de equipos</small></div></div>
+    {% if setup %}
+      <h1>Configuración inicial</h1>
+      <p>Cree la cuenta de administrador. Este paso solo aparece una vez.</p>
+    {% else %}
+      <h1>Ingresar</h1>
+      <p>Use su usuario de técnico.</p>
+    {% endif %}
+    {% if error %}<div class="err">{{ error }}</div>{% endif %}
+    {% if setup %}
+      <div class="row"><label class="lb">Nombre completo</label><input class="f" name="nombre" required autofocus></div>
+    {% endif %}
+    <div class="row"><label class="lb">Usuario</label><input class="f" name="usuario" required {{ '' if setup else 'autofocus' }}></div>
+    <div class="row"><label class="lb">Contraseña</label><input class="f" type="password" name="clave" required {{ 'minlength=8' if setup else '' }}></div>
+    {% if setup %}
+      <div class="row"><label class="lb">Repetir contraseña</label><input class="f" type="password" name="clave2" required minlength="8"></div>
+    {% endif %}
+    <button class="btn pri" style="width:100%;justify-content:center;padding:11px">{{ 'Crear administrador' if setup else 'Ingresar' }}</button>
+  </form>
+</div>
+</body>
+</html>
